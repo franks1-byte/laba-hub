@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabaHub — Laundry Shop Order Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="bubble">🫧</span> Laba<b>Hub</b></div>
+    <div class="today" id="today"></div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><span>Orders today</span><b id="kOrders">0</b></div>
+    <div class="kpi"><span>Kilos today</span><b id="kKilos">0</b></div>
+    <div class="kpi"><span>Sales today</span><b id="kSales">₱0</b></div>
+    <div class="kpi warn"><span>Unpaid balance</span><b id="kUnpaid">₱0</b></div>
+    <div class="kpi"><span>Ready for pickup</span><b id="kReady">0</b></div>
+  </section>
+
+  <main class="grid">
+    <section class="card form-card">
+      <h2>New laundry order</h2>
+      <form id="orderForm">
+        <label>Customer name<input id="fName" required maxlength="40" placeholder="e.g. Maria Santos"></label>
+        <label>Mobile number<input id="fPhone" required pattern="09\d{9}" placeholder="09XXXXXXXXX" title="11 digits starting with 09"></label>
+        <div class="row">
+          <label>Service
+            <select id="fService"></select>
+          </label>
+          <label>Weight (kg)<input id="fKg" type="number" min="0.5" step="0.1" value="6" required></label>
+        </div>
+        <fieldset class="addons">
+          <legend>Add-ons</legend>
+          <div id="addonList"></div>
+        </fieldset>
+        <div class="row">
+          <label>Delivery
+            <select id="fDelivery">
+              <option value="0">Pickup at shop</option>
+              <option value="40">Deliver within 2 km (+₱40)</option>
+              <option value="70">Deliver 2–5 km (+₱70)</option>
+            </select>
+          </label>
+          <label>Paid now (₱)<input id="fPaid" type="number" min="0" step="1" value="0"></label>
+        </div>
+        <div class="quote">
+          <div><span>Load(s)</span><b id="qLoads">1</b></div>
+          <div><span>Total</span><b id="qTotal">₱0</b></div>
+          <div><span>Ready by</span><b id="qReady">—</b></div>
+        </div>
+        <button class="primary" type="submit">Create order + print slip</button>
+      </form>
+    </section>
+
+    <section class="card board-card">
+      <div class="board-head">
+        <h2>Orders</h2>
+        <input id="search" type="search" placeholder="Search name, number or order #">
+      </div>
+      <div class="board">
+        <div class="col" data-status="Received"><h3>📥 Received</h3><div class="list"></div></div>
+        <div class="col" data-status="Washing"><h3>🌀 Washing</h3><div class="list"></div></div>
+        <div class="col" data-status="Ready"><h3>✅ Ready</h3><div class="list"></div></div>
+        <div class="col" data-status="Claimed"><h3>📦 Claimed</h3><div class="list"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="slip">
+    <div class="slip" id="slipBody"></div>
+    <div class="slip-actions">
+      <button id="copySms">Copy SMS text</button>
+      <button id="printSlip" class="primary">Print</button>
+      <button id="closeSlip">Close</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <footer>LabaHub · demo for a neighborhood laundry shop · Made by John Francis · Data stays in this browser.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
